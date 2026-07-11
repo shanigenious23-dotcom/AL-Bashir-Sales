@@ -1909,7 +1909,7 @@ export default function CRMDashboard({
           <div className="glass-card rounded-2xl p-6 shadow-sm">
             <div className="flex justify-between items-center mb-6">
               <div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">Al-Bashir Group Service Advisors</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-800">Al-Bashir Group <span className="text-red-600">Sales</span> Service Advisors</h3>
                 <p className="text-[11px] text-slate-500">Configure active Service Advisors on the CRM Dashboard and Customer Portal dropdown dynamically.</p>
               </div>
               <button

@@ -119,7 +119,7 @@ export default function CustomerSurvey({ questions = [], advisors = [], onSurvey
           </div>
           <h3 className="font-display text-2xl text-toyota-black">Survey Submitted Successfully!</h3>
           <p className="text-gray-500 max-w-md mx-auto">
-            Thank you for your feedback. The submission has been added automatically to the Al-Bashir Group dashboard in real-time.
+            Thank you for your feedback. The submission has been added automatically to the Al-Bashir Group <span className="text-red-500">Sales</span> dashboard in real-time.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             {onGoToDashboard && (
@@ -146,8 +146,8 @@ export default function CustomerSurvey({ questions = [], advisors = [], onSurvey
           {/* Header */}
           <div className="bg-toyota-dark text-white px-6 py-4 flex items-center justify-between border-b-4 border-toyota-red">
             <div>
-              <h3 className="font-semibold text-lg">Al-Bashir Group In-House Customer Survey</h3>
-              <p className="text-xs text-gray-400">Al-Bashir Group · Customer Relations Department</p>
+              <h3 className="font-semibold text-lg">Al-Bashir Group <span className="text-red-500">Sales</span> In-House Customer Survey</h3>
+              <p className="text-xs text-gray-400">Al-Bashir Group <span className="text-red-500">Sales</span> · Customer Relations Department</p>
             </div>
             <div className="bg-toyota-red px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider">
               Live Feed

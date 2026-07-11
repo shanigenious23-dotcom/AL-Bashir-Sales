@@ -162,7 +162,7 @@ export default function App() {
                   Welcome
                 </h3>
                 <p className="text-[11px] text-slate-300 mt-1.5 max-w-xs mx-auto tracking-wide uppercase font-semibold">
-                  Al-Bashir Group · Customer Relations Portal
+                  Al-Bashir Group <span className="text-red-500">Sales</span> · Customer Relations Portal
                 </p>
               </div>
 
@@ -228,7 +228,7 @@ export default function App() {
               />
             </div>
             <div>
-              <h1 className="text-slate-900 text-sm font-bold tracking-tight">Al-Bashir Group</h1>
+              <h1 className="text-slate-900 text-sm font-bold tracking-tight">Al-Bashir Group <span className="text-red-600">Sales</span></h1>
               <span className="text-[10px] text-slate-500 block font-medium opacity-80">Customer Relations CRM Platform</span>
             </div>
           </div>
@@ -328,7 +328,7 @@ export default function App() {
                   </div>
                   <h3 className="font-bold text-lg tracking-tight">Restricted Access</h3>
                   <p className="text-[11px] text-slate-300 mt-1 max-w-xs mx-auto">
-                    The Al-Bashir Group CRM Dashboard contains sensitive customer and feedback analytics.
+                    The Al-Bashir Group <span className="text-red-400">Sales</span> CRM Dashboard contains sensitive customer and feedback analytics.
                   </p>
                 </div>
 
