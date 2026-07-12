@@ -1213,26 +1213,17 @@ export default function CRMDashboard({
               <p className="text-[10px] text-slate-500 mb-4">Total number of survey ratings strictly below 7</p>
 
               <div className="space-y-3.5">
-                {[
-                  { key: 'recommendLikelihood', label: 'Recommend Outlet / Dealer' },
-                  { key: 'repeatVisitLikelihood', label: 'Repeat Visit Likelihood' },
-                  { key: 'timelyHandover', label: 'Timely Handover Process' },
-                  { key: 'advisorCourtesy', label: 'Service Advisor Courtesy' },
-                  { key: 'advisorExplanation', label: 'Advisor Explanation Quality' },
-                  { key: 'loungeComfort', label: 'Waiting Lounge Comfort' },
-                  { key: 'repairQuality', label: 'Overall Repair Quality' },
-                  { key: 'onTimeDelivery', label: 'On-Time Vehicle Delivery' },
-                ].map(param => {
-                  const cnt = stats.lowScoreCountByParam[param.key as keyof typeof stats.lowScoreCountByParam] || 0;
-                  
+                {questions.map(q => {
+                  const cnt = stats.lowScoreCountByParam[q.id] || 0;
+
                   // Simple scaling bar
                   const maxLowCount = Math.max(...(Object.values(stats.lowScoreCountByParam) as number[]), 1);
                   const widthPct = (cnt / maxLowCount) * 100;
 
                   return (
-                    <div key={param.key} className="space-y-1">
+                    <div key={q.id} className="space-y-1">
                       <div className="flex justify-between text-xs font-semibold">
-                        <span className="text-slate-600">{param.label}</span>
+                        <span className="text-slate-600">{q.label}</span>
                         <span className="text-red-600 font-bold">{cnt} occurrences</span>
                       </div>
                       <div className="h-1.5 bg-slate-100 rounded overflow-hidden border border-slate-200">

@@ -17,7 +17,7 @@ export interface Question {
   id: string;
   header: string;
   label: string;
-  description: string;
+  desc: string;
 }
 
 export interface Advisor {

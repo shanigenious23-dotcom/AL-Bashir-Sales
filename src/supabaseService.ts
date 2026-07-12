@@ -43,11 +43,22 @@ export async function getSurveys(): Promise<Survey[]> {
   return [];
 }
 
+// Extracts the numeric part of a header like "Q10: Recommend Likelihood" -> 10
+// so questions sort in correct numeric order instead of alphabetical (Q10 before Q2).
+function extractQuestionNumber(header: string): number {
+  const match = header.match(/Q(\d+)/i);
+  return match ? parseInt(match[1], 10) : 999;
+}
+
+function sortQuestionsByNumber(a: Question, b: Question): number {
+  return extractQuestionNumber(a.header) - extractQuestionNumber(b.header);
+}
+
 export async function getQuestions(): Promise<Question[]> {
   try {
-    const { data, error } = await supabase.from('questions').select('*').order('header', { ascending: true });
+    const { data, error } = await supabase.from('questions').select('*');
     if (!error && Array.isArray(data) && data.length > 0) {
-      return data.map(normalizeQuestion);
+      return data.map(normalizeQuestion).sort(sortQuestionsByNumber);
     }
     if (!error) {
       return DEFAULT_QUESTIONS;
